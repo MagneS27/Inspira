@@ -1,0 +1,412 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" type="image/png" href="inspira icon.png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspira | Mary Castro</title>
+    <!-- Google Fonts: Quicksand & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #121F24;
+            --bg-card: #1B2C33;
+            --bg-card-hover: #263D45;
+            --accent: #9FB8BD;
+            --accent-gold: #D4AF37;
+            --text-main: #ECEFF1;
+            --text-muted: #90A4AE;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #121F24;
+            color: var(--text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Phone frame preview container */
+        .phone-wrapper {
+            width: 100%;
+            max-width: 440px;
+            background-color: #121F24;
+            min-height: 100vh;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 40px 0;
+                background: #091013;
+            }
+            .phone-wrapper {
+                border-radius: 40px;
+                border: 12px solid #263D45;
+                min-height: 880px;
+                overflow-y: auto;
+            }
+        }
+
+        .container {
+            padding: 32px 20px;
+            flex: 1;
+        }
+
+        /* Header / Profile */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .profile-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            box-shadow: 0 10px 30px rgba(233, 196, 106, 0.25);
+            margin-bottom: 16px;
+        }
+
+        .profile-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 26px;
+            color: var(--white);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .profile-subtitle {
+            font-size: 16px;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hero / Intro Card */
+        .hero-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 24px 20px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            border: 1px solid rgba(233, 196, 106, 0.15);
+            text-align: center;
+        }
+
+        .hero-card h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .hero-card p {
+            font-size: 16px;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .hero-card strong {
+            color: var(--accent);
+        }
+
+        /* Sections */
+        .section-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 18px;
+            color: var(--accent);
+            margin: 28px 0 14px 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title i {
+            font-size: 16px;
+        }
+
+        /* Link Buttons */
+        .link-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .btn-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            color: var(--white);
+            padding: 18px 20px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: var(--transition);
+        }
+
+        .btn-link:hover {
+            transform: translateY(-3px);
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+            box-shadow: 0 8px 25px rgba(233, 196, 106, 0.2);
+        }
+
+        .btn-link .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-link .btn-content i {
+            font-size: 22px;
+            color: var(--accent);
+            width: 28px;
+            text-align: center;
+        }
+
+        .btn-link .fa-chevron-right {
+            font-size: 13px;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .btn-link:hover .fa-chevron-right {
+            transform: translateX(4px);
+            color: var(--accent);
+        }
+
+        /* Special Featured Button */
+        .btn-featured {
+            background: linear-gradient(135deg, #2A9D8F 0%, #264653 100%);
+            border: 1px solid rgba(42, 157, 143, 0.5);
+        }
+
+        .btn-featured:hover {
+            background: linear-gradient(135deg, #264653 100%, #2A9D8F 0%);
+        }
+
+        .btn-featured .btn-content i {
+            color: #2A9D8F;
+            background: white;
+            padding: 6px;
+            border-radius: 50%;
+            font-size: 16px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* About Mary Castro */
+        .about-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 24px 20px;
+            margin-top: 14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .about-card p {
+            margin-bottom: 16px;
+            font-size: 16px;
+            color: var(--text-main);
+        }
+
+        .about-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Social Icons Footer */
+        .social-footer {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 36px 0 20px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            text-decoration: none;
+            border: 1px solid rgba(233, 196, 106, 0.2);
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--accent);
+            color: var(--bg-dark);
+            transform: translateY(-3px);
+        }
+
+        .footer-credit {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+    </style>
+    <link rel="icon" type="image/png" href="inspira icon.png">
+</head>
+<body>
+
+    <div class="phone-wrapper">
+        <div class="container">
+            <!-- Header Profile -->
+            <header class="profile-header">
+                <img src="mary.png" alt="Mary Castro - Alquimia del Alma" class="profile-avatar">
+                <h1 class="profile-title">Mary Castro</h1>
+                <p class="profile-subtitle">Coach Ontológico & Fundadora de Inspira</p>
+            </header>
+
+            <!-- Hero / Intro -->
+            <section class="hero-card">
+                <h2>¿Sentís que es momento de cambiar?</h2>
+                <p>Si estás cansada/o de repetir la misma historia, poner a todos antes que a vos y sobrepensar todo, aquí <strong>VOS sos la prioridad</strong>.</p>
+            </section>
+
+            <!-- Main Action Links -->
+            <h3 class="section-title"><i class="fa-solid fa-compass"></i> Accesos Directos & Programas</h3>
+            <div class="link-grid">
+                <a href="https://wa.me/qr/6JQWTI3VRRZUD1" target="_blank" class="btn-link btn-featured">
+                    <div class="btn-content">
+                        <i class="fa-brands fa-whatsapp" style="color: #2A9D8F;"></i>
+                        <span>Consultas por WhatsApp</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="https://hotm.art/miyonomada" target="_blank" class="btn-link">
+                    <div class="btn-content">
+                        <i class="fa-solid fa-seedling"></i>
+                        <span>Mi YO NÓMADA</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="https://hotm.art/almanomada-membresia" target="_blank" class="btn-link">
+                    <div class="btn-content">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Membresía Alma Nómada</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="https://a.co/d/5pK03wh" target="_blank" class="btn-link">
+                    <div class="btn-content">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Libro: Alquimia en tu Alma</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            </div>
+
+            <!-- Workshops / Talleres -->
+            <h3 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Talleres de Crecimiento Personal</h3>
+            <div class="link-grid">
+                <a href="https://hotm.art/PilarCoherencia" target="_blank" class="btn-link">
+                    <div class="btn-content">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                        <span>Taller: Coherencia</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="https://hotm.art/superarlaprocrastinacion" target="_blank" class="btn-link">
+                    <div class="btn-content">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>Taller: Superar la Procrastinación</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="https://hotm.art/gratitudenaccion" target="_blank" class="btn-link">
+                    <div class="btn-content">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Taller: Gratitud en Acción</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="https://hotm.art/PilarCreenciasLimitantes" target="_blank" class="btn-link">
+                    <div class="btn-content">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>Taller: Creencias Limitantes</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            </div>
+
+            <!-- About Mary Castro -->
+            <h3 class="section-title"><i class="fa-solid fa-heart-pulse"></i> Sobre Mí</h3>
+            <div class="about-card">
+                <p>Hola, soy Mary Castro. Durante mucho tiempo caminé sin rumbo claro, con una vida estructurada y rutinaria. Sé lo que es estar angustiada, tener miedos y poco amor propio.</p>
+                <p>Después de mi propio proceso personal, descubrí mi propósito: devolverte la vida que querés para vos. Creé este espacio para que aprendas a verte y transformarte desde tu interior.</p>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="social-footer">
+                <a href="https://www.instagram.com/alquimiadel.alma?igsh=MWw3MWxkZTJ5a3o4dQ==" target="_blank" class="social-icon" title="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://www.tiktok.com/@alquimia.delalma?_t=ZM-8tzbbfWFmop&_r=1" target="_blank" class="social-icon" title="TikTok">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+                <a href="https://www.youtube.com/@AlquimiadelAlma-369" target="_blank" class="social-icon" title="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="https://wa.me/qr/6JQWTI3VRRZUD1" target="_blank" class="social-icon" title="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+
+            <div class="footer-credit">
+                <p>Inspira &copy; 2026</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+
+
+
+
